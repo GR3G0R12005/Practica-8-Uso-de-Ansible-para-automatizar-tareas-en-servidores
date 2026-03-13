@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd \"/c/Users/grego/OneDrive/Documentos/ITLA/Electiva2/Practica 8/Practica-8-Uso-de-Ansible-para-automatizar-tareas-en-servidores\" && docker build -t ubuntu-ansible .)",
+      "Bash(cd \"/c/Users/grego/OneDrive/Documentos/ITLA/Electiva2/Practica 8/Practica-8-Uso-de-Ansible-para-automatizar-tareas-en-servidores\" && docker compose up -d)"
+    ]
+  }
+}

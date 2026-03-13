@@ -1,0 +1,94 @@
+📁 ESTRUCTURA DEL PROYECTO
+==========================
+
+Practica-8-Uso-de-Ansible-para-automatizar-tareas-en-servidores/
+│
+├── 📄 Dockerfile                 → Imagen Ubuntu con SSH y usuario ansible
+├── 📄 docker-compose.yml         → 5 servidores Ubuntu en contenedores
+├── 📄 inventario.ini             → Hosts de Ansible (server1-server5)
+├── 📄 ansible.cfg                → Configuración de Ansible
+├── 📄 playbook.yml               → Tareas automatizadas
+├── 📄 verify.sh                  → Script para verificar cambios
+└── 📄 README.md                  → Instrucciones completas
+
+FLUJO DE EJECUCIÓN
+==================
+
+1. DOCKER SETUP
+   ↓
+   docker compose up -d
+   ↓
+   (Crea 5 contenedores con SSH)
+
+2. ANSIBLE SETUP (En WSL)
+   ↓
+   wsl --install
+   ↓
+   sudo apt install ansible
+   ↓
+
+3. CONFIGURACIÓN
+   ↓
+   ansible.cfg: Define inventario e ignora advertencias SSH
+   inventario.ini: Define hosts, usuarios y contraseñas
+   ↓
+
+4. EJECUCIÓN
+   ↓
+   ansible-playbook playbook.yml
+   ↓
+   (Automatiza en los 5 servidores):
+   • Actualizar APT
+   • Crear usuario itla
+   • Crear carpeta app
+   • Crear archivo hola.txt
+   • Instalar cowsay y htop
+
+5. VERIFICACIÓN
+   ↓
+   bash verify.sh
+   ↓
+   (Verifica los cambios en todos los servidores)
+
+
+PUERTOS DE ACCESO
+=================
+server1: localhost:2201
+server2: localhost:2202
+server3: localhost:2203
+server4: localhost:2204
+server5: localhost:2205
+
+Usuario: ansible
+Contraseña: ansible
+
+
+COMANDOS RÁPIDOS
+================
+
+# Levantar servidores
+docker compose up -d
+
+# Ver servidores corriendo
+docker ps
+
+# Ejecutar el playbook
+ansible-playbook playbook.yml
+
+# Ejecutar con más detalles
+ansible-playbook playbook.yml -v
+
+# Ejecutar solo tareas de actualización
+ansible-playbook playbook.yml --tags update
+
+# Verificar cambios
+bash verify.sh
+
+# Conectarse a un servidor
+ssh -p 2201 ansible@localhost
+
+# Detener los servidores
+docker compose down
+
+# Limpiar todo
+docker compose down -v
